@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Expert clinical physiotherapy. Evidence-based treatments for rehabilitation, orthopaedics, and pain management." />
+  <title>Clinical Physio | Evidence-Based Care</title>
+
+  <!-- Google Fonts: Lora (Trustworthy Serif) + Inter (Clean Clinical Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       BRAND COLORS — Clinical, Trustworthy, Established
+       ============================================================ */
+    :root {
+      --primary:        #003B5C;   /* Deep Clinical Navy — inspires trust */
+      --primary-light:  #005685;   /* Lighter Navy for hover states */
+      --accent:         #00A3E0;   /* Bright Medical Cyan — clean, modern action color */
+      --accent-dark:    #0082B3;   /* Darker Cyan for hover */
+      --sage:           #7A99AC;   /* Muted Blue-Gray — soft secondary text */
+      --bg-light:       #F4F7F9;   /* Medical Off-White — very clean alternating bg */
+      --bg-dark:        #002235;   /* Darkest Navy — for footer */
+      --text-dark:      #1A2A3A;   /* Main body text — soft black/navy */
+      --text-mid:       #4A5C6A;   /* Secondary text */
+      --text-light:     #FFFFFF;   /* Text on dark backgrounds */
+      --border:         rgba(0, 59, 92, 0.1);  /* Subtle divider color */
+      --shadow:         rgba(0, 34, 53, 0.08);
+
+      /* Typography scale */
+      --font-display:   'Lora', serif; /* Gives an established, medical journal feel */
+      --font-body:      'Inter', sans-serif; /* Highly legible, clean */
+
+      /* Spacing */
+      --section-pad:    clamp(4rem, 8vw, 6rem);
+      --container-max:  1200px;
+      --radius:         8px;  /* Soft, welcoming corners */
+      --radius-lg:      16px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background: #FFFFFF;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a   { color: inherit; text-decoration: none; }
+    ul  { list-style: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ============================================================
+       UTILITY CLASSES
+       ============================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 2.5rem;
+      height: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+
+    .section-label--light { color: var(--accent); }
+
+    .display-heading {
+      font-family: var(--font-display);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2.25rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: all 0.25s ease;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 163, 224, 0.2);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--text-light);
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 163, 224, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--text-light);
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: var(--text-light);
+      box-shadow: 0 4px 12px rgba(0, 59, 92, 0.2);
+    }
+    .btn-dark:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       1. NAVIGATION
+       ============================================================ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.25rem 0;
+      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      padding: 0.85rem 0;
+      box-shadow: 0 2px 15px rgba(0, 34, 53, 0.05);
+    }
+
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; }
+
+    .nav__logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+    .nav__logo span { color: var(--accent); font-weight: 400; }
+    
+    .nav.scrolled .nav__logo { color: var(--primary); }
+
+    .nav__links { display: flex; align-items: center; gap: 2.25rem; }
+    .nav__links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary);
+      transition: color 0.2s ease;
+    }
+    .nav__links a:hover { color: var(--accent); }
+
+    .nav__cta { display: flex; align-items: center; gap: 1rem; }
+
+    .nav__toggle {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .nav__toggle span {
+      display: block; width: 24px; height: 2px; background: var(--primary); transition: all 0.3s ease;
+    }
+    .nav__toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav__toggle.open span:nth-child(2) { opacity: 0; }
+    .nav__toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .nav__mobile {
+      display: none; position: fixed; inset: 0; background: #FFFFFF;
+      z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+    }
+    .nav__mobile.open { display: flex; }
+    .nav__mobile a {
+      font-family: var(--font-display); font-size: 2.25rem; font-weight: 500;
+      color: var(--primary); transition: color 0.2s;
+    }
+    .nav__mobile a:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .nav__links, .nav__cta .btn { display: none; }
+      .nav__toggle { display: flex; }
+      .nav.scrolled .nav__toggle span { background: var(--primary); }
+    }
+
+    /* ============================================================
+       2. HERO
+       ============================================================ */
+    .hero {
+      position: relative; min-height: 100svh; display: flex; align-items: center;
+      overflow: hidden; background: var(--bg-light); padding-top: 5rem;
+    }
+    .hero__bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1920');
+      background-size: cover; background-position: center;
+    }
+    .hero__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(244, 247, 249, 0.95) 0%, rgba(244, 247, 249, 0.8) 50%, rgba(244, 247, 249, 0.2) 100%);
+    }
+
+    .hero__content { position: relative; z-index: 2; width: 100%; padding-bottom: 2rem; }
+    .hero__inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; }
+
+    .hero__main h1 { font-size: clamp(3rem, 5vw, 4.5rem); color: var(--primary); }
+    .hero__main h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+    .hero__main p {
+      font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--text-mid); max-width: 45ch;
+      line-height: 1.7; margin: 1.5rem 0 2.5rem; font-weight: 400;
+    }
+
+    .hero__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    
+    .hero__stats { display: flex; gap: 3rem; margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem; }
+    .hero__stat { text-align: left; }
+    .hero__stat strong {
+      display: block; font-family: var(--font-display); font-size: clamp(2rem, 3vw, 2.5rem);
+      font-weight: 600; color: var(--primary); line-height: 1; margin-bottom: 0.5rem;
+    }
+    .hero__stat span { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; color: var(--sage); letter-spacing: 0.05em; }
+
+    @media (max-width: 900px) {
+      .hero__overlay { background: linear-gradient(to top, rgba(244, 247, 249, 1) 0%, rgba(244, 247, 249, 0.85) 100%); }
+      .hero__inner { grid-template-columns: 1fr; text-align: center; }
+      .hero__main p { margin-left: auto; margin-right: auto; }
+      .hero__actions { justify-content: center; }
+      .hero__stats { justify-content: center; }
+      .hero__side-label { display: none; }
+    }
+
+    /* ============================================================
+       3. TRUST BAR
+       ============================================================ */
+    .trust { background: #FFFFFF; padding: 2rem 0; border-bottom: 1px solid var(--border); }
+    .trust__inner { display: flex; align-items: center; justify-content: center; gap: clamp(2rem, 5vw, 4.5rem); flex-wrap: wrap; }
+    .trust__label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); }
+    .trust__divider { width: 1px; height: 2rem; background: var(--border); }
+    .trust__logos { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); flex-wrap: wrap; justify-content: center; }
+    .trust__logo-item { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--text-mid); opacity: 0.6; transition: opacity 0.2s; }
+    .trust__logo-item:hover { opacity: 1; color: var(--primary); }
+    
+    .trust__badge {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: var(--bg-light); border: 1px solid var(--border); border-radius: 2rem; padding: 0.5rem 1.25rem;
+    }
+    .trust__badge-icon { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+    .trust__badge-icon svg { width: 12px; height: 12px; stroke: #FFF; }
+    .trust__badge-text { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--primary); }
+
+    /* ============================================================
+       4. SERVICES
+       ============================================================ */
+    .services { padding: var(--section-pad) 0; background: var(--bg-light); }
+    .services__header { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); flex-wrap: wrap; }
+    .services__header h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); color: var(--primary); max-width: 18ch; }
+    .services__header p { max-width: 38ch; font-size: 1rem; color: var(--text-mid); line-height: 1.7; }
+
+    .services__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; }
+    .service-card {
+      background: #FFFFFF; padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem;
+      border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0, 34, 53, 0.1); border-color: var(--accent); }
+
+    .service-card__icon {
+      width: 56px; height: 56px; border-radius: 50%; background: var(--bg-light);
+      display: flex; align-items: center; justify-content: center; transition: background 0.3s; margin-bottom: 0.5rem;
+    }
+    .service-card:hover .service-card__icon { background: rgba(0, 163, 224, 0.1); }
+    .service-card__icon svg { width: 28px; height: 28px; stroke: var(--primary); transition: stroke 0.3s; }
+    .service-card:hover .service-card__icon svg { stroke: var(--accent); }
+
+    .service-card h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: var(--primary); }
+    .service-card p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.6; flex: 1; }
+
+    .service-card__arrow { font-size: 1.2rem; color: var(--accent); transition: transform 0.2s; align-self: flex-end; opacity: 0; }
+    .service-card:hover .service-card__arrow { transform: translate(3px, -3px); opacity: 1; }
+
+    /* ============================================================
+       5. MEET THE CLINICIAN
+       ============================================================ */
+    .about { padding: var(--section-pad) 0; background: #FFFFFF; }
+    .about__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(3rem, 6vw, 5rem); align-items: center; }
+    .about__image-wrap { position: relative; }
+    
+    .about__image-placeholder {
+      width: 100%; aspect-ratio: 4/5; border-radius: var(--radius-lg);
+      background: var(--bg-light); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; color: var(--sage);
+      font-family: var(--font-display); font-size: 1.2rem; text-align: center;
+    }
+    
+    .about__image-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem; background: var(--primary); color: #FFF;
+      padding: 1.5rem; border-radius: var(--radius); box-shadow: 0 10px 20px rgba(0, 59, 92, 0.2); text-align: center;
+    }
+    .about__image-badge strong { display: block; font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; line-height: 1; }
+    .about__image-badge span { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
+
+    .about__content h2 { font-size: clamp(2rem, 3.5vw, 3rem); color: var(--primary); margin-bottom: 1.5rem; }
+    .about__content h2 em { font-style: italic; color: var(--accent); font-weight: 400; }
+    .about__content p { font-size: 1.05rem; font-weight: 400; line-height: 1.7; color: var(--text-mid); margin-bottom: 1.25rem; }
+
+    .about__credentials { display: flex; flex-direction: column; gap: 1rem; margin: 2.5rem 0; }
+    .about__cred { display: flex; align-items: flex-start; gap: 1.25rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-light); }
+    .about__cred-icon { width: 24px; height: 24px; background: rgba(0, 163, 224, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem; }
+    .about__cred-icon svg { width: 12px; height: 12px; stroke: var(--accent); }
+    .about__cred-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.5; }
+    .about__cred-text strong { display: block; font-weight: 600; color: var(--primary); margin-bottom: 0.2rem; font-size: 1rem; }
+
+    @media (max-width: 768px) { .about__grid { grid-template-columns: 1fr; } .about__image-badge { right: 1rem; bottom: -1rem; } }
+
+    /* ============================================================
+       6. THREE-STEP PROCESS
+       ============================================================ */
+    .process { padding: var(--section-pad) 0; background: var(--primary); color: #FFF; }
+    .process__header { text-align: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
+    .process__header h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); color: #FFF; }
+    .process__header .section-label { justify-content: center; color: var(--accent); }
+    .process__header .section-label::before { background: var(--accent); }
+
+    .process__steps { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; gap: 2rem; }
+    .process__steps::before {
+      content: ''; position: absolute; top: 2.25rem; left: calc(16.67% + 1.5rem); right: calc(16.67% + 1.5rem);
+      height: 1px; background: var(--accent); opacity: 0.3;
+    }
+
+    .process-step { padding: 0 1.5rem; text-align: center; position: relative; }
+    .process-step__num {
+      width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--primary-light); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; position: relative; z-index: 1; transition: background 0.3s;
+    }
+    .process-step:hover .process-step__num { background: var(--accent); }
+    .process-step__num svg { width: 24px; height: 24px; stroke: #FFF; }
+
+    .process-step__label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+    .process-step h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: #FFF; margin-bottom: 1rem; }
+    .process-step p { font-size: 0.95rem; color: var(--sage); line-height: 1.6; }
+
+    @media (max-width: 640px) { .process__steps { grid-template-columns: 1fr; gap: 3rem; } .process__steps::before { display: none; } }
+
+    /* ============================================================
+       7. FAQ
+       ============================================================ */
+    .faq { padding: var(--section-pad) 0; background: #FFFFFF; }
+    .faq__grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+    .faq__intro h2 { font-size: clamp(2rem, 3.5vw, 3rem); color: var(--primary); margin-bottom: 1.25rem; }
+    .faq__intro p { font-size: 1rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 2rem; }
+
+    .faq__list { display: flex; flex-direction: column; gap: 1rem; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-light); transition: background 0.3s; }
+    .faq-item:hover { background: #FFFFFF; border-color: rgba(0, 163, 224, 0.3); }
+    
+    .faq-item__trigger {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.5rem; cursor: pointer; background: none; border: none; width: 100%; text-align: left;
+    }
+    .faq-item__q { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--primary); line-height: 1.3; }
+    .faq-item__icon { width: 32px; height: 32px; border-radius: 50%; background: #FFF; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.3s; }
+    .faq-item.open .faq-item__icon { background: var(--accent); border-color: var(--accent); }
+    .faq-item__icon svg { width: 14px; height: 14px; stroke: var(--primary); transition: stroke 0.2s, transform 0.3s ease; }
+    .faq-item.open .faq-item__icon svg { stroke: #FFF; transform: rotate(45deg); }
+
+    .faq-item__body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; }
+    .faq-item.open .faq-item__body { max-height: 300px; padding: 0 1.5rem 1.5rem 1.5rem; }
+    .faq-item__a { font-size: 0.95rem; color: var(--text-mid); line-height: 1.7; }
+
+    @media (max-width: 768px) { .faq__grid { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       8. TESTIMONIALS
+       ============================================================ */
+    .testimonials { padding: var(--section-pad) 0; background: var(--bg-light); }
+    .testimonials__header { text-align: center; margin-bottom: clamp(3rem, 5vw, 4rem); }
+    .testimonials__header h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); color: var(--primary); margin-bottom: 0.5rem; }
+    .testimonials__header p { font-size: 1rem; color: var(--text-mid); }
+
+    .testimonials__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; }
+    .testimonial-card { background: #FFFFFF; padding: 2.5rem; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 1.5rem; }
+    
+    .testimonial-card__stars { display: flex; gap: 4px; }
+    .testimonial-card__stars svg { width: 16px; height: 16px; fill: #F59E0B; } /* Gold stars for medical trust */
+    
+    .testimonial-card blockquote { font-family: var(--font-body); font-size: 1.05rem; font-weight: 400; color: var(--text-dark); line-height: 1.6; flex: 1; }
+    
+    .testimonial-card__author { display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    .testimonial-card__avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--bg-light); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.1rem; color: var(--primary); font-weight: 600; }
+    .testimonial-card__meta strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--primary); }
+    .testimonial-card__meta span { font-size: 0.8rem; color: var(--text-mid); }
+
+    /* ============================================================
+       9. CONTACT & BOOKING FOOTER
+       ============================================================ */
+    .contact { padding: var(--section-pad) 0 0; background: var(--bg-dark); color: #FFF; }
+    .contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); padding-bottom: var(--section-pad); }
+    .contact__info h2 { font-size: clamp(2rem, 3.5vw, 3rem); color: #FFF; margin-bottom: 1.75rem; }
+    .contact__info h2 em { color: var(--accent); font-style: italic; font-weight: 400; }
+
+    .contact__details { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2.5rem; }
+    .contact__detail { display: flex; align-items: flex-start; gap: 1.25rem; }
+    .contact__detail-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 163, 224, 0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact__detail-icon svg { width: 18px; height: 18px; stroke: var(--accent); }
+    .contact__detail-body strong { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.3rem; }
+    .contact__detail-body a, .contact__detail-body p { font-size: 1.05rem; color: #FFF; line-height: 1.5; transition: color 0.2s; }
+    .contact__detail-body a:hover { color: var(--accent); }
+
+    .contact__hours { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .contact__hours-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.95rem; }
+    .contact__hours-row:last-child { padding-bottom: 0; border-bottom: none; }
+    .contact__hours-row span:first-child { color: var(--sage); }
+
+    .contact__form-wrap h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; color: #FFF; margin-bottom: 2rem; line-height: 1.3; }
+    .contact__form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 500; color: var(--sage); }
+    .form-group input, .form-group textarea, .form-group select { background: #FFFFFF; border: 2px solid transparent; border-radius: var(--radius); padding: 1rem; font-family: var(--font-body); font-size: 0.95rem; color: var(--text-dark); outline: none; transition: border-color 0.25s; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form__submit { width: 100%; justify-content: center; padding: 1rem; font-size: 1rem; }
+
+    @media (max-width: 768px) { .contact__grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }
+
+    .contact__map { width: 100%; height: 350px; border: none; filter: grayscale(20%) contrast(1.1); }
+    
+    .footer-bar { background: #001524; padding: 2rem 0; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+    .footer-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .footer-bar__copy { font-size: 0.85rem; color: var(--sage); }
+    .footer-bar__socials { display: flex; gap: 1rem; }
+    .footer-bar__social-link { width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; color: #FFF; transition: background 0.2s; }
+    .footer-bar__social-link:hover { background: var(--accent); }
+    .footer-bar__social-link svg { width: 16px; height: 16px; }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header class="nav" id="main-nav" role="banner">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="#" class="nav__logo" aria-label="Home">Clinical<span>Physio</span></a>
+        <nav class="nav__links" aria-label="Main navigation">
+          <a href="#services">Treatments</a>
+          <a href="#about">Our Practice</a>
+          <a href="#faq">Patient Info</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav__cta">
+          <a href="https://wa.me/27821234567" class="btn btn-primary" target="_blank" rel="noopener">Book Appointment</a>
+        </div>
+        <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav__mobile" id="nav-mobile" aria-label="Mobile navigation">
+    <a href="#services" class="mobile-link">Treatments</a>
+    <a href="#about" class="mobile-link">Our Practice</a>
+    <a href="#faq" class="mobile-link">Patient Info</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="https://wa.me/27821234567" class="btn btn-primary" target="_blank">Book Appointment</a>
+  </nav>
+
+  <main>
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero__bg" role="img" aria-label="Modern clinical setting"></div>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content">
+        <div class="container">
+          <div class="hero__inner">
+            <div class="hero__main">
+              <div class="section-label">Established Clinical Care</div>
+              <h1 id="hero-heading" class="display-heading">
+                Excellence in<br><em>Rehabilitation.</em>
+              </h1>
+              <p>Evidence-based physiotherapy focusing on precise diagnostics, effective treatment, and comprehensive patient care to restore your mobility.</p>
+              <div class="hero__actions">
+                <a href="https://wa.me/27821234567" class="btn btn-primary" target="_blank">Book Consultation</a>
+                <a href="#services" class="btn btn-outline">View Treatments</a>
+              </div>
+              
+              <div class="hero__stats" aria-label="Practice statistics">
+                <div class="hero__stat">
+                  <strong>HPCSA</strong>
+                  <span>Registered Practice</span>
+                </div>
+                <div class="hero__stat">
+                  <strong>15+</strong>
+                  <span>Years Clinical Exp.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TRUST BAR
+         ============================================================ -->
+    <div class="trust" role="region" aria-label="Accepted medical aids and accreditation">
+      <div class="container">
+        <div class="trust__inner">
+          <span class="trust__label">Recognised Medical Aids</span>
+          <div class="trust__divider" aria-hidden="true"></div>
+          <div class="trust__logos">
+            <span class="trust__logo-item">Discovery Health</span>
+            <span class="trust__logo-item">Momentum</span>
+            <span class="trust__logo-item">BestMed</span>
+            <span class="trust__logo-item">GEMS</span>
+          </div>
+          <div class="trust__divider" aria-hidden="true"></div>
+          <div class="trust__badge">
+            <div class="trust__badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="trust__badge-text">Direct Claim Practice</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SERVICES GRID
+         ============================================================ -->
+    <section class="services" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="services__header reveal">
+          <div>
+            <div class="section-label">Clinical Expertise</div>
+            <h2 id="services-heading" class="display-heading">Comprehensive<br>Care Pathways.</h2>
+          </div>
+          <p>We provide specialized diagnostic assessments and therapeutic interventions to treat musculoskeletal and neurological conditions effectively.</p>
+        </div>
+
+        <div class="services__grid" role="list">
+          <article class="service-card reveal" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4"/></svg>
+            </div>
+            <h3>Spinal Therapy</h3>
+            <p>Advanced diagnostic assessment and mobilization for cervical, thoracic, and lumbar spine dysfunctions, including disc pathology and sciatica.</p>
+            <span class="service-card__arrow" aria-hidden="true">→</span>
+          </article>
+
+          <article class="service-card reveal" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Post-Operative Rehab</h3>
+            <p>Structured, protocol-driven rehabilitation following orthopaedic surgeries such as joint replacements, ligament repairs, and spinal fusions.</p>
+            <span class="service-card__arrow" aria-hidden="true">→</span>
+          </article>
+
+          <article class="service-card reveal" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <h3>Orthopaedic Injuries</h3>
+            <p>Evidence-based treatment for acute muscle tears, ligament sprains, and chronic tendinopathies utilizing modern therapeutic modalities.</p>
+            <span class="service-card__arrow" aria-hidden="true">→</span>
+          </article>
+
+          <article class="service-card reveal" role="listitem">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M9 5h6M10 9h4M11 13h2"/></svg>
+            </div>
+            <h3>Clinical Needling</h3>
+            <p>Dry needling techniques applied safely and precisely to alleviate myofascial trigger points and reduce neuromusculoskeletal pain.</p>
+            <span class="service-card__arrow" aria-hidden="true">→</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MEET THE CLINICIAN
+         ============================================================ -->
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__image-wrap reveal">
+            <div class="about__image-placeholder" aria-label="Physiotherapist portrait placeholder">
+              [ Clinician Portrait ]
+            </div>
+            <div class="about__image-badge">
+              <strong>BSc</strong><span>Physiotherapy</span>
+            </div>
+          </div>
+
+          <div class="about__content reveal">
+            <div class="section-label">Practice Director</div>
+            <h2 id="about-heading" class="display-heading">Committed to<br><em>patient outcomes.</em></h2>
+            <p>Our practice is founded on the principles of accurate diagnosis, compassionate care, and evidence-based therapeutic techniques. We prioritize a thorough understanding of your clinical history to formulate a highly effective treatment strategy.</p>
+            <p>We work collaboratively with orthopaedic surgeons, general practitioners, and specialists to ensure a multidisciplinary approach to your overall healthcare and recovery.</p>
+
+            <div class="about__credentials" role="list">
+              <div class="about__cred" role="listitem">
+                <div class="about__cred-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="about__cred-text"><strong>Registered Practitioner</strong>Health Professions Council of South Africa (HPCSA)</div>
+              </div>
+              <div class="about__cred" role="listitem">
+                <div class="about__cred-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="about__cred-text"><strong>Professional Member</strong>South African Society of Physiotherapy (SASP)</div>
+              </div>
+            </div>
+            <a href="https://wa.me/27821234567" class="btn btn-primary" target="_blank">Schedule an Evaluation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         THREE-STEP PROCESS
+         ============================================================ -->
+    <section class="process" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="process__header reveal">
+          <div class="section-label">Clinical Pathway</div>
+          <h2 id="process-heading" class="display-heading">Standard of Care.</h2>
+        </div>
+
+        <div class="process__steps">
+          <div class="process-step reveal">
+            <div class="process-step__num"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+            <div class="process-step__label">Phase 1</div>
+            <h3>Diagnostic Evaluation</h3>
+            <p>A comprehensive 60-minute assessment involving a detailed medical history and objective physical testing to establish an accurate clinical diagnosis.</p>
+          </div>
+
+          <div class="process-step reveal">
+            <div class="process-step__num"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <div class="process-step__label">Phase 2</div>
+            <h3>Therapeutic Intervention</h3>
+            <p>Application of evidence-based treatments including joint mobilization, soft tissue therapy, and modalities to reduce pain and restore normal biomechanics.</p>
+          </div>
+
+          <div class="process-step reveal">
+            <div class="process-step__num"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+            <div class="process-step__label">Phase 3</div>
+            <h3>Preventative Management</h3>
+            <p>Prescription of a tailored rehabilitative exercise program to strengthen the affected area, correct imbalances, and prevent future recurrence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ SECTION
+         ============================================================ -->
+    <section class="faq" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="faq__grid">
+          <div class="faq__intro reveal">
+            <div class="section-label">Patient Information</div>
+            <h2 id="faq-heading" class="display-heading">Frequently Asked Questions.</h2>
+            <p>Clear, transparent information regarding our practice protocols and billing procedures.</p>
+            <a href="tel:+27821234567" class="btn btn-outline">Contact Reception</a>
+          </div>
+
+          <div class="faq__list reveal" role="list">
+            <div class="faq-item" role="listitem">
+              <button class="faq-item__trigger" aria-expanded="false">
+                <span class="faq-item__q">Do I require a referral from a physician?</span>
+                <div class="faq-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+              </button>
+              <div class="faq-item__body"><p class="faq-item__a">No, physiotherapists are first-line practitioners in South Africa. You may book directly. However, we will gladly coordinate with your referring specialist if you have one.</p></div>
+            </div>
+
+            <div class="faq-item" role="listitem">
+              <button class="faq-item__trigger" aria-expanded="false">
+                <span class="faq-item__q">How does medical aid billing work?</span>
+                <div class="faq-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+              </button>
+              <div class="faq-item__body"><p class="faq-item__a">We submit claims directly to most major medical aids at standard medical aid rates. If your funds are depleted, the account will be diverted to you for private settlement.</p></div>
+            </div>
+
+            <div class="faq-item" role="listitem">
+              <button class="faq-item__trigger" aria-expanded="false">
+                <span class="faq-item__q">What should I bring to my first appointment?</span>
+                <div class="faq-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+              </button>
+              <div class="faq-item__body"><p class="faq-item__a">Please bring your ID, medical aid card, and any relevant radiological reports (X-rays, MRI scans) or referral letters from your doctor.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TESTIMONIALS
+         ============================================================ -->
+    <section class="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="testimonials__header reveal">
+          <div class="section-label" style="justify-content:center;">Patient Outcomes</div>
+          <h2 id="testimonials-heading" class="display-heading">Trusted by patients.</h2>
+        </div>
+
+        <div class="testimonials__grid" role="list">
+          <article class="testimonial-card reveal" role="listitem">
+            <div class="testimonial-card__stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <blockquote>"Highly professional and thoroughly knowledgeable. The diagnosis was explained clearly, and the post-operative rehabilitation for my hip replacement was exceptional."</blockquote>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">RJ</div>
+              <div class="testimonial-card__meta"><strong>Robert J.</strong><span>Post-Operative Patient</span></div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal" role="listitem">
+            <div class="testimonial-card__stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <blockquote>"The clinic is pristine and the care is top-tier. After suffering from chronic sciatica for months, the targeted spinal therapy provided immense relief."</blockquote>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">MN</div>
+              <div class="testimonial-card__meta"><strong>Mary N.</strong><span>Chronic Pain Management</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT & BOOKING FOOTER
+         ============================================================ -->
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact__grid">
+          <div class="contact__info reveal">
+            <div class="section-label section-label--light">Practice Details</div>
+            <h2 id="contact-heading" class="display-heading">Arrange a <em>consultation.</em></h2>
+            
+            <div class="contact__details">
+              <div class="contact__detail">
+                <div class="contact__detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 5.94 5.94l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.72 16l.2.92z"/></svg></div>
+                <div class="contact__detail-body"><strong>Telephone</strong><a href="tel:+27821234567">082 123 4567</a></div>
+              </div>
+              <div class="contact__detail">
+                <div class="contact__detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div class="contact__detail-body"><strong>Location</strong><p>Medical Centre, Ground Floor<br>Cape Town</p></div>
+              </div>
+            </div>
+
+            <div class="contact__hours">
+              <div class="contact__hours-row"><span>Monday - Friday</span><span>08:00 – 17:00</span></div>
+              <div class="contact__hours-row"><span>Saturday</span><span>08:00 – 12:00</span></div>
+            </div>
+          </div>
+
+          <div class="contact__form-wrap reveal">
+            <h3 class="display-heading">Patient Inquiry Form</h3>
+            <form class="contact__form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" id="contact-form">
+              <div class="form-row">
+                <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" name="name" required /></div>
+                <div class="form-group"><label for="phone">Contact Number</label><input type="tel" id="phone" name="phone" /></div>
+              </div>
+              <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" required /></div>
+              <div class="form-group">
+                <label for="service">Reason for Visit</label>
+                <select id="service" name="service">
+                  <option value="" disabled selected>Please select...</option>
+                  <option>Orthopaedic Assessment</option>
+                  <option>Spinal / Back Pain</option>
+                  <option>Post-Operative Care</option>
+                  <option>General Inquiry</option>
+                </select>
+              </div>
+              <div class="form-group"><label for="message">Brief Description</label><textarea id="message" name="message" required></textarea></div>
+              <button type="submit" class="btn btn-primary form__submit">Submit Request</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <iframe class="contact__map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3310.1!2d18.385!3d-33.917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDU1JzAxLjIiUyAxOcKwMjMnMDYuMCJF!5e0!3m2!1sen!2sza!4v1" allowfullscreen="" loading="lazy"></iframe>
+
+      <div class="footer-bar">
+        <div class="container">
+          <div class="footer-bar__inner">
+            <p class="footer-bar__copy">© 2026 Clinical Physiotherapy Practice. All rights reserved.</p>
+            <div class="footer-bar__socials">
+              <a href="#" class="footer-bar__social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ── Sticky nav scroll state ──────────────────────────────────────
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+
+    // ── Mobile menu toggle ───────────────────────────────────────────
+    const toggle = document.getElementById('nav-toggle');
+    const mobileMenu = document.getElementById('nav-mobile');
+    toggle.addEventListener('click', () => {
+      const open = toggle.classList.toggle('open');
+      mobileMenu.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        toggle.classList.remove('open'); mobileMenu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false'); document.body.style.overflow = '';
+      });
+    });
+
+    // ── FAQ accordion ───────────────────────────────────────────────
+    document.querySelectorAll('.faq-item__trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const expanded = item.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', expanded);
+      });
+    });
+
+    // ── Scroll reveal ───────────────────────────────────────────────
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver( entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const siblings = entry.target.parentElement.querySelectorAll('.reveal:not(.visible)');
+            siblings.forEach((el, i) => { if (el === entry.target) el.style.transitionDelay = '0ms'; });
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // ── Formspree submission ────────────────────────────────────
+    const form = document.getElementById('contact-form');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('.btn-primary');
+        btn.textContent = 'Submitting...';
+        btn.disabled = true;
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (res.ok) { form.innerHTML = '<h3 style="color:var(--accent); text-align:center;">Request Submitted Successfully.</h3>'; } 
+          else { btn.textContent = 'Error. Please Retry.'; btn.disabled = false; }
+        } catch { btn.textContent = 'Error. Please Retry.'; btn.disabled = false; }
+      });
+    }
+  </script>
+</body>
+</html>
